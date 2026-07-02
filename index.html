@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旅遊英文會話課(學生版)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF8F1;
+    --paper:#FFFFFF;
+    --ink:#1E2A32;
+    --ink-soft:#5B6B72;
+    --line:#E4DDCB;
+    --teal:#2F6F6B;
+    --teal-soft:#E4EFEC;
+    --gold:#B8862E;
+    --gold-soft:#F6EEDC;
+    --rust:#A8553E;
+    --rust-soft:#F3E5DD;
+    --blue:#3B5B7C;
+    --blue-soft:#E6ECF3;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Noto Sans TC', sans-serif;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Noto Serif TC', serif;}
+
+  /* ---------- Header / Hero ---------- */
+  header.hero{
+    position:relative;
+    padding:64px 24px 48px;
+    background:var(--ink);
+    color:#F6F2E7;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle at 85% 20%, rgba(184,134,46,0.25), transparent 45%),
+      radial-gradient(circle at 10% 85%, rgba(47,111,107,0.35), transparent 50%);
+  }
+  .hero-inner{position:relative; max-width:860px; margin:0 auto;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:.18em;
+    color:#C9BFA0;
+    display:flex; gap:10px; align-items:center;
+    margin-bottom:18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+  h1.title{
+    font-size:clamp(32px,5vw,52px);
+    margin:0 0 14px;
+    font-weight:900;
+    letter-spacing:.01em;
+  }
+  .hero p.desc{
+    max-width:520px;
+    color:#D8D2BE;
+    font-size:16px;
+    margin:0 0 28px;
+  }
+  .ticket-row{
+    display:flex; flex-wrap:wrap; gap:0;
+    border:1px solid rgba(246,242,231,0.25);
+    border-radius:10px;
+    overflow:hidden;
+    max-width:620px;
+  }
+  .ticket-cell{
+    flex:1; min-width:120px;
+    padding:14px 18px;
+    border-right:1px dashed rgba(246,242,231,0.25);
+  }
+  .ticket-cell:last-child{border-right:none;}
+  .ticket-cell .k{
+    font-family:'Space Mono', monospace;
+    font-size:10px; letter-spacing:.12em;
+    color:#9E9578; margin-bottom:6px;
+  }
+  .ticket-cell .v{font-size:15px; font-weight:600; color:#F6F2E7;}
+
+  /* ---------- Nav ---------- */
+  nav.pills{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,248,241,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+    padding:12px 24px;
+    display:flex; gap:8px; flex-wrap:wrap;
+    justify-content:center;
+  }
+  nav.pills a{
+    text-decoration:none;
+    color:var(--ink-soft);
+    font-size:13px; font-weight:600;
+    padding:8px 14px;
+    border-radius:20px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    white-space:nowrap;
+    transition:.15s;
+  }
+  nav.pills a:hover{border-color:var(--teal); color:var(--teal);}
+
+  /* ---------- Layout ---------- */
+  main{max-width:860px; margin:0 auto; padding:0 24px 100px;}
+  section{padding-top:56px;}
+  section.warmup{padding-top:48px;}
+
+  .section-head{display:flex; align-items:center; gap:14px; margin-bottom:6px;}
+  .stamp{
+    width:46px;height:46px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Space Mono',monospace; font-weight:700; font-size:13px;
+    border:2px solid currentColor;
+    flex-shrink:0;
+  }
+  h2.unit-title{font-size:26px; margin:0; font-weight:700;}
+  .unit-sub{font-size:13px; color:var(--ink-soft); margin:4px 0 0; font-family:'Space Mono',monospace; letter-spacing:.06em;}
+
+  .unit--customs{color:var(--teal);}
+  .unit--directions{color:var(--rust);}
+  .unit--shopping{color:var(--gold);}
+  .unit--smalltalk{color:var(--blue);}
+
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:22px 24px;
+    margin-top:22px;
+  }
+
+  h3.block-title{
+    font-size:14px;
+    font-family:'Space Mono',monospace;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+    display:flex; align-items:center; gap:8px;
+  }
+  h3.block-title::before{content:"—"; color:var(--line);}
+
+  /* vocab flashcards */
+  .flashcards-hint{
+    font-size:12px; color:var(--ink-soft); margin:0 0 14px;
+    font-family:'Space Mono',monospace; letter-spacing:.04em;
+  }
+  .flashcards{display:grid; grid-template-columns:repeat(auto-fill, minmax(130px,1fr)); gap:10px;}
+  .flashcard{height:88px; perspective:800px; cursor:pointer;}
+  .flashcard-inner{
+    position:relative; width:100%; height:100%;
+    transition:transform .45s cubic-bezier(.4,.2,.2,1);
+    transform-style:preserve-3d;
+  }
+  .flashcard.is-flipped .flashcard-inner{transform:rotateY(180deg);}
+  .flashcard-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border-radius:10px; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:8px; font-size:14.5px; font-weight:600;
+  }
+  .flashcard-front{background:var(--paper);}
+  .flashcard-back{background:var(--teal-soft); color:var(--ink); transform:rotateY(180deg);}
+  .flashcards.c-directions .flashcard-back{background:var(--rust-soft);}
+  .flashcards.c-shopping .flashcard-back{background:var(--gold-soft);}
+  .flashcards.c-smalltalk .flashcard-back{background:var(--blue-soft);}
+  .flashcard:focus-visible .flashcard-face{outline:2px solid var(--teal); outline-offset:2px;}
+  @media (max-width:600px){
+    .flashcards{grid-template-columns:repeat(auto-fill, minmax(110px,1fr));}
+  }
+
+  /* practice picker */
+  .picker{margin-top:14px; padding-top:14px; border-top:1px dashed rgba(30,42,50,0.15);}
+  .picker-btn{
+    font-family:'Space Mono',monospace; font-size:11.5px; letter-spacing:.08em;
+    padding:9px 16px; border-radius:20px; border:1.5px solid currentColor;
+    background:transparent; color:inherit; cursor:pointer; font-weight:700;
+    text-transform:uppercase; transition:.15s;
+  }
+  .picker-btn:hover{background:rgba(255,255,255,0.5);}
+  .picker-btn:active{transform:scale(.96);}
+  .picker-result{
+    margin-top:12px; font-size:15px; font-weight:600; min-height:22px;
+    opacity:0; transform:translateY(-4px);
+    transition:opacity .25s, transform .25s;
+  }
+  .picker-result.is-active{opacity:1; transform:translateY(0);}
+
+  /* dialogue bubbles */
+  .dialogue-title{font-weight:700; margin:24px 0 12px; font-size:15px; color:var(--ink);}
+  .dialogue-title:first-child{margin-top:0;}
+  .chat{display:flex; flex-direction:column; gap:10px; margin-bottom:6px;}
+  .line{max-width:78%; padding:10px 14px; border-radius:14px; font-size:15px;}
+  .line .who{display:block; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.08em; opacity:.55; margin-bottom:3px;}
+  .line.other{align-self:flex-start; background:var(--bg); border:1px solid var(--line); border-bottom-left-radius:4px;}
+  .line.you{align-self:flex-end; background:var(--teal); color:#fff; border-bottom-right-radius:4px;}
+  .line.you .who{opacity:.75;}
+
+  .phrase-list{margin:0; padding-left:0; list-style:none;}
+  .phrase-list li{
+    padding:8px 0 8px 20px;
+    border-bottom:1px dashed var(--line);
+    position:relative;
+    font-size:15px;
+  }
+  .phrase-list li:last-child{border-bottom:none;}
+  .phrase-list li::before{content:"›"; position:absolute; left:0; color:var(--ink-soft); font-weight:700;}
+
+  .activity{
+    margin-top:22px;
+    border-radius:12px;
+    padding:16px 18px;
+    font-size:14.5px;
+    display:flex; gap:12px; align-items:flex-start;
+  }
+  .activity .tag{
+    font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.1em;
+    padding:4px 8px; border-radius:6px; flex-shrink:0; margin-top:2px;
+    text-transform:uppercase; white-space:nowrap;
+  }
+  .unit--customs .activity, .activity.c-customs{background:var(--teal-soft);}
+  .activity.c-customs .tag{background:var(--teal); color:#fff;}
+  .activity.c-directions{background:var(--rust-soft);}
+  .activity.c-directions .tag{background:var(--rust); color:#fff;}
+  .activity.c-shopping{background:var(--gold-soft);}
+  .activity.c-shopping .tag{background:var(--gold); color:#fff;}
+  .activity.c-smalltalk{background:var(--blue-soft);}
+  .activity.c-smalltalk .tag{background:var(--blue); color:#fff;}
+
+  .divider{
+    display:flex; align-items:center; gap:10px;
+    margin:56px 0 0;
+    color:var(--ink-soft); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.15em;
+  }
+  .divider::before,.divider::after{content:""; flex:1; height:1px; background:var(--line);}
+
+  .tips{list-style:none; padding:0; margin:16px 0 0; display:grid; gap:12px;}
+  .tips li{
+    background:var(--paper); border:1px solid var(--line); border-radius:10px;
+    padding:14px 16px; font-size:14.5px;
+    border-left:4px solid var(--gold);
+  }
+
+  footer{
+    text-align:center; padding:40px 24px 60px;
+    color:var(--ink-soft); font-size:13px;
+    font-family:'Space Mono',monospace; letter-spacing:.05em;
+  }
+
+  @media (max-width:600px){
+    .line{max-width:88%;}
+    nav.pills{overflow-x:auto; justify-content:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow"><span class="dot"></span>CONVERSATION CLASS · TRAVEL EDITION · STUDENT</div>
+    <h1 class="title">旅遊英文會話課</h1>
+    <p class="desc">從入境海關到街頭閒聊,四個真實旅遊情境,讓「聽得懂但不敢講」變成「敢開口、接得住」。</p>
+    <div class="ticket-row">
+      <div class="ticket-cell"><div class="k">LEVEL</div><div class="v">中級 → 流利</div></div>
+      <div class="ticket-cell"><div class="k">DURATION</div><div class="v">60–90 分鐘</div></div>
+      <div class="ticket-cell"><div class="k">FOCUS</div><div class="v">旅遊實境對話</div></div>
+      <div class="ticket-cell"><div class="k">UNITS</div><div class="v">4 個情境</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="pills">
+  <a href="#warmup">暖身</a>
+  <a href="#customs">海關</a>
+  <a href="#directions">問路</a>
+  <a href="#shopping">購物</a>
+  <a href="#smalltalk">閒聊問候</a>
+  <a href="#review">總複習</a>
+</nav>
+
+<main>
+
+  <section class="warmup" id="warmup">
+    <h3 class="block-title">課前暖身 · 5 分鐘</h3>
+    <div class="card">
+      試著用英文簡單說說看:「你最想去哪裡旅行?」講幾句話幫自己熱身,再進入下面的情境對話練習。
+    </div>
+  </section>
+
+  <div class="divider">UNIT 01</div>
+  <section id="customs">
+    <div class="section-head unit--customs">
+      <div class="stamp">🛃</div>
+      <div>
+        <h2 class="unit-title">入境海關</h2>
+        <p class="unit-sub">IMMIGRATION &amp; CUSTOMS</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">實用單字</h3>
+      <p class="flashcards-hint">點卡片想想看英文怎麼說,再點一次翻開答案</p>
+      <div class="flashcards c-customs">
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">護照</div><div class="flashcard-face flashcard-back">passport</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">簽證</div><div class="flashcard-face flashcard-back">visa</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">入境審查</div><div class="flashcard-face flashcard-back">immigration</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">海關</div><div class="flashcard-face flashcard-back">customs</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">申報</div><div class="flashcard-face flashcard-back">declare</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">訪問目的</div><div class="flashcard-face flashcard-back">purpose of visit</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">行李</div><div class="flashcard-face flashcard-back">luggage</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">登機證</div><div class="flashcard-face flashcard-back">boarding pass</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">安全檢查</div><div class="flashcard-face flashcard-back">security check</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">入境／抵達</div><div class="flashcard-face flashcard-back">arrival</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">出境／離境</div><div class="flashcard-face flashcard-back">departure</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">遊客</div><div class="flashcard-face flashcard-back">tourist</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">情境對話</h3>
+
+      <div class="dialogue-title">完整版</div>
+      <div class="chat">
+        <div class="line other"><span class="who">OFFICER</span>Good morning. Passport, please.</div>
+        <div class="line you"><span class="who">YOU</span>Good morning. Here you go.</div>
+        <div class="line other"><span class="who">OFFICER</span>What's the purpose of your visit?</div>
+        <div class="line you"><span class="who">YOU</span>I'm here for vacation. I'm traveling with a friend.</div>
+        <div class="line other"><span class="who">OFFICER</span>How long will you be staying?</div>
+        <div class="line you"><span class="who">YOU</span>About ten days. We're flying back on the 15th.</div>
+        <div class="line other"><span class="who">OFFICER</span>Where will you be staying?</div>
+        <div class="line you"><span class="who">YOU</span>At a hotel in downtown. I have the booking confirmation right here, if you need to see it.</div>
+        <div class="line other"><span class="who">OFFICER</span>That's fine. Is this your first time visiting?</div>
+        <div class="line you"><span class="who">YOU</span>Yes, it is. We're really looking forward to it.</div>
+        <div class="line other"><span class="who">OFFICER</span>Do you have anything to declare? Any food, plants, or large amounts of cash?</div>
+        <div class="line you"><span class="who">YOU</span>No, nothing to declare. Just some personal items and clothes.</div>
+        <div class="line other"><span class="who">OFFICER</span>Okay, enjoy your trip.</div>
+        <div class="line you"><span class="who">YOU</span>Thank you very much.</div>
+      </div>
+
+      <div class="dialogue-title">進階版:被多問幾句時</div>
+      <div class="chat">
+        <div class="line other"><span class="who">OFFICER</span>What do you do for work?</div>
+        <div class="line you"><span class="who">YOU</span>I'm a dentist. / I work in healthcare.</div>
+        <div class="line other"><span class="who">OFFICER</span>Do you have a return ticket?</div>
+        <div class="line you"><span class="who">YOU</span>Yes, here it is. We're flying back on the 15th.</div>
+        <div class="line other"><span class="who">OFFICER</span>Is anyone meeting you here?</div>
+        <div class="line you"><span class="who">YOU</span>No, we're taking a taxi to our hotel.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">關鍵句型</h3>
+      <ul class="phrase-list">
+        <li>I'm here for... (business / vacation / a conference)</li>
+        <li>I'll be staying for...</li>
+        <li>I'm staying at...</li>
+        <li>Nothing to declare.</li>
+      </ul>
+    </div>
+
+    <div class="activity c-customs">
+      <span class="tag">練習</span>
+      <div>
+        角色扮演:找一位夥伴,一人當海關官員、一人當旅客,交換角色各演一次。點下面按鈕抽一題「突襲提問」,練習臨場反應。
+        <div class="picker">
+          <button class="picker-btn" type="button" data-picker="customs">抽一題海關問題</button>
+          <div class="picker-result" data-picker-result="customs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">UNIT 02</div>
+  <section id="directions">
+    <div class="section-head unit--directions">
+      <div class="stamp">🧭</div>
+      <div>
+        <h2 class="unit-title">問路</h2>
+        <p class="unit-sub">ASKING FOR DIRECTIONS</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">實用單字</h3>
+      <p class="flashcards-hint">點卡片想想看英文怎麼說,再點一次翻開答案</p>
+      <div class="flashcards c-directions">
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">十字路口</div><div class="flashcard-face flashcard-back">intersection</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">斑馬線</div><div class="flashcard-face flashcard-back">crosswalk</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">紅綠燈</div><div class="flashcard-face flashcard-back">traffic light</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">公車站</div><div class="flashcard-face flashcard-back">bus stop</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">地標</div><div class="flashcard-face flashcard-back">landmark</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">街區</div><div class="flashcard-face flashcard-back">block</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">轉角</div><div class="flashcard-face flashcard-back">corner</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">在...對面</div><div class="flashcard-face flashcard-back">across from</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">在...旁邊</div><div class="flashcard-face flashcard-back">next to / beside</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">走路可到</div><div class="flashcard-face flashcard-back">walking distance</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">捷徑</div><div class="flashcard-face flashcard-back">shortcut</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">迷路</div><div class="flashcard-face flashcard-back">get lost</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">地圖</div><div class="flashcard-face flashcard-back">map</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">導航</div><div class="flashcard-face flashcard-back">GPS / navigation</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">情境對話</h3>
+
+      <div class="dialogue-title">完整版</div>
+      <div class="chat">
+        <div class="line you"><span class="who">YOU</span>Excuse me, could you tell me how to get to the train station?</div>
+        <div class="line other"><span class="who">LOCAL</span>Sure! Go straight down this street, and turn left at the second light. You'll see it on your right.</div>
+        <div class="line you"><span class="who">YOU</span>Is it within walking distance?</div>
+        <div class="line other"><span class="who">LOCAL</span>Yeah, it's about ten minutes on foot. Or you could take the bus if you don't want to walk.</div>
+        <div class="line you"><span class="who">YOU</span>Sorry, could you say that again a bit slower?</div>
+        <div class="line other"><span class="who">LOCAL</span>No problem. Go straight, turn left at the second light, and it's on your right.</div>
+        <div class="line you"><span class="who">YOU</span>Great, thank you so much!</div>
+        <div class="line other"><span class="who">LOCAL</span>No worries, have a good one.</div>
+      </div>
+
+      <div class="dialogue-title">完全迷路時</div>
+      <div class="chat">
+        <div class="line you"><span class="who">YOU</span>Excuse me, I think I'm lost. I'm trying to find my hotel, but I can't find it on the map.</div>
+        <div class="line other"><span class="who">LOCAL</span>Sure, what's the name of it?</div>
+        <div class="line you"><span class="who">YOU</span>It's called the Grand Hotel, on Main Street.</div>
+        <div class="line other"><span class="who">LOCAL</span>Oh, I know it. You're actually going the wrong way. You need to head back the way you came, then turn right at the bakery.</div>
+        <div class="line you"><span class="who">YOU</span>So I turn right at the bakery, then what?</div>
+        <div class="line other"><span class="who">LOCAL</span>Then just keep going straight, it's the tall building on your left, you can't miss it.</div>
+        <div class="line you"><span class="who">YOU</span>That's really helpful, thank you!</div>
+        <div class="line other"><span class="who">LOCAL</span>No problem, good luck finding it.</div>
+      </div>
+
+      <div class="dialogue-title">問怎麼搭車</div>
+      <div class="chat">
+        <div class="line you"><span class="who">YOU</span>Excuse me, which bus goes to the museum?</div>
+        <div class="line other"><span class="who">LOCAL</span>You'll want the number 12. The stop is just around the corner.</div>
+        <div class="line you"><span class="who">YOU</span>How many stops is it?</div>
+        <div class="line other"><span class="who">LOCAL</span>I think it's about five stops, but you can ask the driver to let you know.</div>
+        <div class="line you"><span class="who">YOU</span>Okay, thanks a lot!</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">關鍵句型</h3>
+      <ul class="phrase-list">
+        <li>Excuse me, how do I get to...?</li>
+        <li>Is it far from here?</li>
+        <li>Could you say that again? / Could you repeat that?</li>
+        <li>Turn left / right at...</li>
+        <li>Go straight until you see...</li>
+      </ul>
+    </div>
+
+    <div class="activity c-directions">
+      <span class="tag">練習</span>
+      <div>
+        找一位夥伴,輪流練習問路與指路。點下面按鈕抽一個目的地,練習開口問「Excuse me, how do I get to...?」,另一人試著用英文指路。
+        <div class="picker">
+          <button class="picker-btn" type="button" data-picker="directions">抽一個目的地</button>
+          <div class="picker-result" data-picker-result="directions"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">UNIT 03</div>
+  <section id="shopping">
+    <div class="section-head unit--shopping">
+      <div class="stamp">🛍️</div>
+      <div>
+        <h2 class="unit-title">購物</h2>
+        <p class="unit-sub">SHOPPING</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">實用單字</h3>
+      <p class="flashcards-hint">點卡片想想看英文怎麼說,再點一次翻開答案</p>
+      <div class="flashcards c-shopping">
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">試衣間</div><div class="flashcard-face flashcard-back">fitting room</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">收據</div><div class="flashcard-face flashcard-back">receipt</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">折扣</div><div class="flashcard-face flashcard-back">discount</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">換貨</div><div class="flashcard-face flashcard-back">exchange</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">退款</div><div class="flashcard-face flashcard-back">refund</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">優惠券</div><div class="flashcard-face flashcard-back">coupon</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">現金</div><div class="flashcard-face flashcard-back">cash</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">信用卡／金融卡</div><div class="flashcard-face flashcard-back">credit / debit card</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">尺寸(小／中／大)</div><div class="flashcard-face flashcard-back">size (S / M / L)</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">缺貨</div><div class="flashcard-face flashcard-back">out of stock</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">有現貨</div><div class="flashcard-face flashcard-back">in stock</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">殺價</div><div class="flashcard-face flashcard-back">bargain / haggle</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">特價</div><div class="flashcard-face flashcard-back">sale / on sale</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">店員</div><div class="flashcard-face flashcard-back">store clerk</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">情境對話</h3>
+
+      <div class="dialogue-title">完整版:服飾店</div>
+      <div class="chat">
+        <div class="line you"><span class="who">YOU</span>Excuse me, how much is this jacket?</div>
+        <div class="line other"><span class="who">CLERK</span>It's twenty dollars.</div>
+        <div class="line you"><span class="who">YOU</span>Can I try it on?</div>
+        <div class="line other"><span class="who">CLERK</span>Sure, the fitting room is right over there, on your left.</div>
+        <div class="line other"><span class="who">CLERK</span>How does it fit?</div>
+        <div class="line you"><span class="who">YOU</span>It's a little tight around the shoulders. Do you have this in a bigger size?</div>
+        <div class="line other"><span class="who">CLERK</span>Let me check for you... Yes, we have a medium in the back. Let me grab it.</div>
+        <div class="line you"><span class="who">YOU</span>Thank you. Do you have this in a different color too? Maybe black or gray?</div>
+        <div class="line other"><span class="who">CLERK</span>We have it in black, but not gray, sorry.</div>
+        <div class="line you"><span class="who">YOU</span>That's okay, I'll try the black one too.</div>
+        <div class="line you"><span class="who">YOU</span>I'll take this one, the black one in medium. Do you accept credit cards?</div>
+        <div class="line other"><span class="who">CLERK</span>Yes, we do. Cash or card?</div>
+        <div class="line you"><span class="who">YOU</span>Card, please.</div>
+        <div class="line other"><span class="who">CLERK</span>Great, that'll be twenty dollars. Would you like a bag?</div>
+        <div class="line you"><span class="who">YOU</span>Yes, please. Thank you!</div>
+      </div>
+
+      <div class="dialogue-title">市場殺價</div>
+      <div class="chat">
+        <div class="line you"><span class="who">YOU</span>How much for this bag?</div>
+        <div class="line other"><span class="who">SELLER</span>For you, thirty dollars.</div>
+        <div class="line you"><span class="who">YOU</span>That's a bit expensive. Could you do twenty?</div>
+        <div class="line other"><span class="who">SELLER</span>Twenty is too low, how about twenty-five?</div>
+        <div class="line you"><span class="who">YOU</span>Hmm, how about we meet in the middle, twenty-two?</div>
+        <div class="line other"><span class="who">SELLER</span>Okay, deal. Twenty-two it is.</div>
+        <div class="line you"><span class="who">YOU</span>Great, I'll take it. Here you go.</div>
+        <div class="line other"><span class="who">SELLER</span>Thank you, have a nice day!</div>
+      </div>
+
+      <div class="dialogue-title">退換貨</div>
+      <div class="chat">
+        <div class="line you"><span class="who">YOU</span>Hi, I bought this yesterday, but it doesn't fit. Can I exchange it for a different size?</div>
+        <div class="line other"><span class="who">CLERK</span>Sure, do you have the receipt?</div>
+        <div class="line you"><span class="who">YOU</span>Yes, here it is.</div>
+        <div class="line other"><span class="who">CLERK</span>No problem, what size do you need?</div>
+        <div class="line you"><span class="who">YOU</span>A large, please.</div>
+        <div class="line other"><span class="who">CLERK</span>Let me check if we have it in stock... Yes, here you go. Anything else?</div>
+        <div class="line you"><span class="who">YOU</span>No, that's all. Thanks for your help.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">關鍵句型</h3>
+      <ul class="phrase-list">
+        <li>How much is this / does this cost?</li>
+        <li>Can I try this on?</li>
+        <li>Do you have a bigger/smaller size?</li>
+        <li>Do you have this in another color?</li>
+        <li>Is there a discount? / Can I get a discount?</li>
+        <li>I'll take it. / I'll pass, thanks.</li>
+      </ul>
+    </div>
+
+    <div class="activity c-shopping">
+      <span class="tag">練習</span>
+      <div>
+        模擬市場殺價情境,練習禮貌但堅定地議價:"That's a bit expensive. Could you do a bit less?" 點下面按鈕抽一個商品和價格開始練習。
+        <div class="picker">
+          <button class="picker-btn" type="button" data-picker="shopping">抽一個殺價情境</button>
+          <div class="picker-result" data-picker-result="shopping"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">UNIT 04</div>
+  <section id="smalltalk">
+    <div class="section-head unit--smalltalk">
+      <div class="stamp">💬</div>
+      <div>
+        <h2 class="unit-title">閒聊問候</h2>
+        <p class="unit-sub">SMALL TALK</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">實用單字</h3>
+      <p class="flashcards-hint">點卡片想想看英文怎麼說,再點一次翻開答案</p>
+      <div class="flashcards c-smalltalk">
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">當地人</div><div class="flashcard-face flashcard-back">local</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">遊客</div><div class="flashcard-face flashcard-back">tourist</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">推薦</div><div class="flashcard-face flashcard-back">recommendation</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">行程</div><div class="flashcard-face flashcard-back">itinerary</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">紀念品</div><div class="flashcard-face flashcard-back">souvenir</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">觀光</div><div class="flashcard-face flashcard-back">sightseeing</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">閒聊</div><div class="flashcard-face flashcard-back">chit-chat / small talk</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">天氣</div><div class="flashcard-face flashcard-back">weather</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">友善的</div><div class="flashcard-face flashcard-back">friendly</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">私房景點</div><div class="flashcard-face flashcard-back">hidden gem</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">拍照／照片</div><div class="flashcard-face flashcard-back">photo</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">觀光客很多的</div><div class="flashcard-face flashcard-back">touristy</div></div></div>
+        <div class="flashcard" tabindex="0"><div class="flashcard-inner"><div class="flashcard-face flashcard-front">值得一去</div><div class="flashcard-face flashcard-back">worth a visit</div></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">情境對話</h3>
+
+      <div class="dialogue-title">在咖啡廳排隊</div>
+      <div class="chat">
+        <div class="line other"><span class="who">STRANGER</span>This line is so long, huh?</div>
+        <div class="line you"><span class="who">YOU</span>Yeah, I guess this place is really popular.</div>
+        <div class="line other"><span class="who">STRANGER</span>Are you traveling here, or do you live around here?</div>
+        <div class="line you"><span class="who">YOU</span>I'm traveling, just visiting for a week.</div>
+        <div class="line other"><span class="who">STRANGER</span>Oh nice, where are you from?</div>
+        <div class="line you"><span class="who">YOU</span>I'm from Taiwan. What about you?</div>
+        <div class="line other"><span class="who">STRANGER</span>I'm actually a local, born and raised here. So, how do you like the city so far?</div>
+        <div class="line you"><span class="who">YOU</span>It's amazing! The food is great and people are so friendly. Honestly, better than I expected.</div>
+        <div class="line other"><span class="who">STRANGER</span>That's great to hear. Any recommendations you'd want, or have you got it all planned out?</div>
+        <div class="line you"><span class="who">YOU</span>Actually, yes, do you know any good local restaurants that aren't too touristy?</div>
+        <div class="line other"><span class="who">STRANGER</span>Definitely, there's a small place two streets from here, they do amazing pasta. Way better than the tourist spots.</div>
+        <div class="line you"><span class="who">YOU</span>That sounds perfect, thank you! What's it called?</div>
+        <div class="line other"><span class="who">STRANGER</span>It's called Nonna's Kitchen. You can't miss it, there's usually a line too, but it moves fast.</div>
+        <div class="line you"><span class="who">YOU</span>Great, we'll check it out. It was really nice talking to you!</div>
+        <div class="line other"><span class="who">STRANGER</span>You too, enjoy the rest of your trip!</div>
+      </div>
+
+      <div class="dialogue-title">飛機鄰座聊天</div>
+      <div class="chat">
+        <div class="line other"><span class="who">NEIGHBOR</span>Hi, is this your first time going there?</div>
+        <div class="line you"><span class="who">YOU</span>Yes, actually. I'm really excited, I've wanted to visit for years.</div>
+        <div class="line other"><span class="who">NEIGHBOR</span>That's awesome. How long are you staying?</div>
+        <div class="line you"><span class="who">YOU</span>About ten days. I want to see as much as possible.</div>
+        <div class="line other"><span class="who">NEIGHBOR</span>Ten days is a good amount of time. Are you traveling for work or vacation?</div>
+        <div class="line you"><span class="who">YOU</span>Vacation, definitely. I need a break from work.</div>
+        <div class="line other"><span class="who">NEIGHBOR</span>I get that. What kind of work do you do?</div>
+        <div class="line you"><span class="who">YOU</span>I'm a dentist. It can get pretty stressful, so this trip is well overdue.</div>
+        <div class="line other"><span class="who">NEIGHBOR</span>I bet. Well, I hope you have an amazing trip.</div>
+        <div class="line you"><span class="who">YOU</span>Thank you! Safe travels to you too.</div>
+      </div>
+
+      <div class="dialogue-title">景點拍照搭話</div>
+      <div class="chat">
+        <div class="line you"><span class="who">YOU</span>Excuse me, would you mind taking a photo of us?</div>
+        <div class="line other"><span class="who">STRANGER</span>Of course, no problem. Say cheese!</div>
+        <div class="line other"><span class="who">STRANGER</span>Here you go. Did that come out okay?</div>
+        <div class="line you"><span class="who">YOU</span>Yes, it's perfect, thank you so much!</div>
+        <div class="line other"><span class="who">STRANGER</span>No problem at all. Are you two on vacation?</div>
+        <div class="line you"><span class="who">YOU</span>Yeah, we're here for a week. This place is incredible.</div>
+        <div class="line other"><span class="who">STRANGER</span>It really is, one of my favorite spots too. Well, enjoy the rest of your day!</div>
+        <div class="line you"><span class="who">YOU</span>You too, thanks again!</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="block-title">關鍵句型(破冰&延續對話)</h3>
+      <ul class="phrase-list">
+        <li>Where are you from?</li>
+        <li>How long have you been here?</li>
+        <li>What do you think of...so far?</li>
+        <li>Any recommendations for...? (food / places to visit)</li>
+        <li>It was nice talking to you! / Have a great trip!</li>
+      </ul>
+    </div>
+
+    <div class="activity c-smalltalk">
+      <span class="tag">小技巧</span>
+      <div>記住「回應＋反問」的公式,例如對方問完問題,回答完之後記得反問回去:"I'm from Taiwan. What about you?" 這樣對話才會自然延續,不會卡住。</div>
+    </div>
+
+    <div class="activity c-smalltalk">
+      <span class="tag">練習</span>
+      <div>
+        情境卡片抽籤:點下面按鈕抽一個情境,和夥伴即興對話 1–2 分鐘。
+        <div class="picker">
+          <button class="picker-btn" type="button" data-picker="smalltalk">抽一個情境</button>
+          <div class="picker-result" data-picker-result="smalltalk"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider">WRAP UP</div>
+  <section id="review">
+    <h3 class="block-title">課後總複習 · 10 分鐘</h3>
+    <div class="card">
+      <ol style="margin:0; padding-left:20px; display:grid; gap:10px;">
+        <li>快速複習四個情境的關鍵句型(可以找夥伴用問答方式,一人說中文、一人翻英文)</li>
+        <li>綜合情境模擬:設計一個完整旅遊小劇場,例如「下飛機 → 過海關 → 問路到飯店 → 路上買東西 → 跟隔壁房客聊天」,一次串起來演練</li>
+        <li>把自己練習的過程錄音下來,回放時聽聽看哪些發音或文法可以再改進</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer>TRAVEL CONVERSATION CLASS · STUDENT EDITION</footer>
+
+<script>
+  document.querySelectorAll('.flashcard').forEach(function(card){
+    card.addEventListener('click', function(){
+      card.classList.toggle('is-flipped');
+    });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        card.classList.toggle('is-flipped');
+      }
+    });
+  });
+
+  var PICKER_POOLS = {
+    customs: [
+      'Do you have any fruits, plants, or food with you?',
+      'How long do you plan to stay?',
+      'Where will you be staying?',
+      'Is this your first time visiting?',
+      'Do you have a return ticket?',
+      'What do you do for work?',
+      'Are you traveling alone or with someone?',
+      'Is anyone meeting you here?'
+    ],
+    directions: [
+      'the train station 火車站',
+      'the nearest pharmacy 最近的藥局',
+      'the night market 夜市',
+      'the museum 博物館',
+      'the airport 機場',
+      'the post office 郵局',
+      'a good coffee shop 一間不錯的咖啡廳',
+      'the nearest ATM 最近的提款機',
+      'the bus station 客運站',
+      'the hospital 醫院'
+    ],
+    shopping: [
+      'a leather wallet, starting at $45 皮夾',
+      'a silk scarf, starting at $30 絲巾',
+      'a pair of sunglasses, starting at $25 太陽眼鏡',
+      'a wooden souvenir box, starting at $15 木製紀念盒',
+      'a hand-painted mug, starting at $12 手繪馬克杯',
+      'a straw hat, starting at $20 草帽'
+    ],
+    smalltalk: [
+      '在咖啡廳排隊等飲料時搭話',
+      '在觀光景點請人幫忙拍照',
+      '飛機或高鐵鄰座聊天',
+      '在超市結帳排隊時聊天',
+      '在飯店大廳等 check-in 時閒聊'
+    ]
+  };
+
+  document.querySelectorAll('[data-picker]').forEach(function(btn){
+    var key = btn.getAttribute('data-picker');
+    var pool = PICKER_POOLS[key];
+    var result = document.querySelector('[data-picker-result="' + key + '"]');
+    var lastIndex = -1;
+    btn.addEventListener('click', function(){
+      var idx;
+      do{
+        idx = Math.floor(Math.random() * pool.length);
+      }while(pool.length > 1 && idx === lastIndex);
+      lastIndex = idx;
+      result.textContent = pool[idx];
+      result.classList.remove('is-active');
+      void result.offsetWidth;
+      result.classList.add('is-active');
+    });
+  });
+</script>
+
+</body>
+</html>
